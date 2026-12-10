@@ -1,4 +1,4 @@
-FROM alpine:3.24 AS builder
+FROM alpine:3.25 AS builder
 RUN apk update &&\
     apk upgrade &&\ 
     apk add --no-cache linux-headers alpine-sdk cmake tcl openssl-dev zlib-dev spdlog spdlog-dev cmake
@@ -7,7 +7,7 @@ WORKDIR /tmp
 
 # belabox patched srt
 # Pinned commit on IRLServer/srt belabox-dev branch
-ARG BELABOX_SRT_VERSION=91d912c5850b21390409944d85c6a66b5999b142
+ARG BELABOX_SRT_VERSION=4cdfe63fff92c87a57339e1917bd33e28e27ed55
 RUN mkdir -p /build; \
     git clone https://github.com/IRLServer/srt.git /build/srt; \
     cd /build/srt; \
@@ -18,7 +18,7 @@ RUN mkdir -p /build; \
 
 # belabox patched srtla
 # Pinned commit on IRLServer/srtla main branch
-ARG SRTLA_VERSION=39e324a9420763720b9f16c463971ababa757bc1
+ARG SRTLA_VERSION=877dc16e36d3fef421f9cffd345b54a526020732
 RUN mkdir -p /build; \
     git clone https://github.com/IRLServer/srtla.git /build/srtla; \
     cd /build/srtla; \
@@ -34,7 +34,7 @@ RUN cp /build/srt/srtcore/srt_compat.h /usr/local/include/srt/
 ENV LD_LIBRARY_PATH=/lib:/usr/lib:/usr/local/lib64
 # use custom irl srt server from irlserver
 # Pinned commit on IRLServer/irl-srt-server main branch
-ARG SRT_LIVE_SERVER_VERSION=37912ba6b5dd360a8411b960e57e1142c9293173
+ARG SRT_LIVE_SERVER_VERSION=a86dd8abd3659baea8ca8315bb4842410d4bc292
 RUN set -xe; \
     mkdir -p /build; \
     git clone https://github.com/IRLServer/irl-srt-server.git /build/srt-live-server; \
@@ -48,7 +48,7 @@ RUN set -xe; \
 
 # runtime container with server
 #
-FROM node:alpine3.24
+FROM node:alpine3.25
 ENV LD_LIBRARY_PATH=/lib:/usr/lib:/usr/local/lib64
 RUN apk add --update --no-cache openssl libstdc++ supervisor perl coreutils spdlog spdlog-dev
 
